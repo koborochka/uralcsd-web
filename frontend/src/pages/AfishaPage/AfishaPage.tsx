@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useInfiniteScroll } from 'hooks/useInfiniteScroll';
 import { AfishaUI } from '@components/ui/AfishaPage';
@@ -12,6 +12,7 @@ import { AppDispatch } from '@services/store';
 import { setActiveMonth } from '@services/slices/afishaItemsSlice';
 import { IAfishaItemsWithPerformance } from 'types/afishaItemsWithPerformance';
 import { CONTENT_LISTS } from 'consts';
+import { reachGoal } from 'utils/metrika';
 
 export const AfishaPage: React.FC = () => {
     const dispatch = useDispatch<AppDispatch>();
@@ -28,6 +29,10 @@ export const AfishaPage: React.FC = () => {
 
     const loading = useSelector(selectAfishaLoading);
     const error = useSelector(selectAfishaError);
+    
+    useEffect(() => {
+        reachGoal('VIEW_AFISHA');
+    }, []);
 
     if (loading && visibleItems.length === 0) {
         return <div className="loading">Загрузка информации афиши...</div>;

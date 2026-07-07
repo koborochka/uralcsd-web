@@ -278,6 +278,9 @@
     }
 
     &__ticket-section {
+        position: sticky;
+        top: 120px;
+        right: 0px;
         min-width: 200px;
         max-width: 330px;
         width: 100%;

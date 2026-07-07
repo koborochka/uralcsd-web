@@ -1,11 +1,16 @@
 import { LatestPerformances } from '@components/HomePage/LatestPerformances';
 import { MainBanner } from '@components/HomePage/MainBanner';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { SEO } from '@components/Shared/SEO';
 import { ROUTES } from 'consts';
 import { Background } from '@components/Shared/Background';
+import { reachGoal } from 'utils/metrika';
 
 export const HomePage: React.FC = () => {
+    useEffect(() => {
+        reachGoal('VIEW_HOME');
+    }, []);
+
     return (
         <div className="app-wrapper">
             <SEO
@@ -16,7 +21,7 @@ export const HomePage: React.FC = () => {
             />
 
             <Background />
-            
+
             <MainBanner />
             <LatestPerformances />
         </div>

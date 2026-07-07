@@ -6,7 +6,7 @@ import { PerformancesListUI } from '@components/ui/PerformancesPage/Performances
 import { IPerformance } from 'types/performance';
 import { CONTENT_LISTS } from 'consts';
 
-export const PerformancesList: React.FC = () => {
+export const PerformancesList: React.FC = React.memo(() => {
     const loading = useSelector(selectPerformancesLoading);
     const error = useSelector(selectPerformancesError);
     const { lastElementRef, visibleItems, hasMore } = useInfiniteScroll(CONTENT_LISTS.PERFORMANCES);
@@ -25,4 +25,4 @@ export const PerformancesList: React.FC = () => {
             hasMore={hasMore}
         />
     );
-};
+});
