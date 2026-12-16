@@ -1,4 +1,5 @@
 import { IMonth } from './../types/month.d';
+import { getCurrentTheaterMonthIndex } from './theaterTime';
 
 const getNextThreeMonths = (): IMonth[] => {
     const months = [
@@ -15,7 +16,7 @@ const getNextThreeMonths = (): IMonth[] => {
         'Ноябрь',
         'Декабрь',
     ];
-    const currentMonth = new Date().getMonth();
+    const currentMonth = getCurrentTheaterMonthIndex();
 
     return [0, 1, 2].map((offset) => {
         const monthIndex = (currentMonth + offset) % 12;

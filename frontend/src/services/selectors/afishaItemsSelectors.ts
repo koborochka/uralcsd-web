@@ -1,6 +1,7 @@
 import { createSelector } from 'reselect';
 import { RootState } from '@services/store';
 import { groupAfishaItemsByDate } from 'utils/groupAfishaItemsByDate';
+import { getTheaterMonthIndex } from 'utils/theaterTime';
 import { selectPerformances } from './performancesSelectors';
 
 export const selectAfishaState = (state: RootState) => state.afishaItems;
@@ -43,10 +44,7 @@ export const makeSelectFilteredAfishaItems = () =>
 
             // Фильтруем и обогащаем данные
             const filtered = afishaItems
-                .filter((item) => {
-                    const itemDate = new Date(item.date);
-                    return itemDate.getMonth() === activeMonth;
-                })
+                .filter((item) => getTheaterMonthIndex(item.date) === activeMonth)
                 .map((item) => ({
                     ...item,
                     performance: item.performance?.id ? performancesMap[item.performance.id] : null,

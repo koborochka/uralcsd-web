@@ -8,5 +8,16 @@
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
+  },
+  "reactSnap": {
+    "include": [
+      "/",
+      "/performances",
+      "/team",
+      "/projects",
+      "/afisha",
+      "/about",
+      "/contacts"
+    ]
   }
 }

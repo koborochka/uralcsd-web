@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { fetchAfishaItemsApi } from 'services/api/theater-api';
+import { getCurrentTheaterMonthIndex } from 'utils/theaterTime';
 import { AfishaItemsState } from './types';
 
 const initialState: AfishaItemsState = {
@@ -7,7 +8,7 @@ const initialState: AfishaItemsState = {
     loading: true,
     error: null,
     isInitialized: false,
-    activeMonth: new Date().getMonth(),
+    activeMonth: getCurrentTheaterMonthIndex(),
 };
 
 const afishaItemsSlice = createSlice({
