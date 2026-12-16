@@ -1,5 +1,5 @@
 import React from 'react';
-import './PerformanceInfo.scss';
+import './performance-info.scss';
 import { PerformanceInfoUIProps } from './type';
 import { DefaultBanner } from '@components/Shared/DefaultBanner';
 import { openTicketsWidget } from 'services/yandexTickets';
@@ -10,6 +10,7 @@ import { SEO } from '@components/Shared/SEO';
 import { ROUTES } from 'consts';
 import { useBreakpoint } from 'hooks/useBreakpoint';
 import { Background } from '@components/Shared/Background';
+import { reachGoal } from 'utils/metrika';
 
 export const PerformanceInfoUI: React.FC<PerformanceInfoUIProps> = ({
     performance,
@@ -19,6 +20,7 @@ export const PerformanceInfoUI: React.FC<PerformanceInfoUIProps> = ({
     const { isMobile } = useBreakpoint();
     const handleBuyTicket = (sessionId: string) => {
         if (sessionId) {
+            reachGoal('BUY_TICKET', { sessionId });
             openTicketsWidget(sessionId);
         }
     };
@@ -224,8 +226,7 @@ export const PerformanceInfoUI: React.FC<PerformanceInfoUIProps> = ({
 
                     </div>
                 </div>
-            </div>
-
+            </div>       
         </>
     );
 };

@@ -7,6 +7,7 @@ import './spectacle-card.scss';
 import { formatToFullDateTime, formatToTime, formatToWeekday } from 'utils/timeFormat';
 import { useBreakpoint } from 'hooks/useBreakpoint';
 import placeholder from '@assets/backgrounds/placeholder.jpg';
+import { reachGoal } from 'utils/metrika';
 
 export const SpectacleCardUI: React.FC<SpectacleCardProps> = ({
     performance,
@@ -51,13 +52,14 @@ export const SpectacleCardUI: React.FC<SpectacleCardProps> = ({
         });
 
         return () => cancelAnimationFrame(frame);
-    }, [isLatestPerformance]);
+    }, [isLatestPerformance, isMobile]);
 
 
     const handleBuyTicket = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
         e.preventDefault();
         if (sessionId) {
+            reachGoal('BUY_TICKET', { sessionId });
             openTicketsWidget(sessionId);
         }
     };
