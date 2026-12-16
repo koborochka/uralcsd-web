@@ -17,7 +17,7 @@ export const FooterUI: React.FC<FooterUIProps> = React.memo(({ contactsInfo }) =
                         <SvgIcon id="logo_full" title="Logotype" />
                     </Link>
                     <p className="footer__copyright">
-                        &copy; 2025 Центр современной драматургии Екатеринбург. Все права защищены.
+                        &copy; 2026 Центр современной драматургии Екатеринбург. Все права защищены.
                     </p>
                 </div>
                 <div className="footer__info">

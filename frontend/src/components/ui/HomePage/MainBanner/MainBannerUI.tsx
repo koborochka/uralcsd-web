@@ -10,6 +10,7 @@ import { formatToDate, formatToTime } from 'utils/timeFormat';
 import { openTicketsWidget } from '@services/yandexTickets';
 import { Link } from 'react-router-dom';
 import placeholder from '@assets/backgrounds/placeholder.jpg';
+import { reachGoal } from 'utils/metrika';
 
 export const MainBannerUI: React.FC<MainBannerProps> = ({ premiereAfishaItemsWithPerformances }) => {
     const swiperRef = useRef<SwiperType>();
@@ -58,6 +59,7 @@ export const MainBannerUI: React.FC<MainBannerProps> = ({ premiereAfishaItemsWit
         e.stopPropagation();
         e.preventDefault();
         if (sessionId) {
+            reachGoal('BUY_TICKET', { sessionId });
             openTicketsWidget(sessionId);
         }
     };

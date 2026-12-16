@@ -1,9 +1,12 @@
 import { ProjectsUI } from '@components/ui/ProjectsPage';
 
-import React from 'react';
+import React, { useEffect } from 'react';
+import { reachGoal } from 'utils/metrika';
 
 export const ProjectsPage: React.FC = () => {
-    return (
-        <ProjectsUI />
-    );
+    useEffect(() => {
+        reachGoal('VIEW_PROJECTS');
+    }, []);
+
+    return <ProjectsUI />;
 };

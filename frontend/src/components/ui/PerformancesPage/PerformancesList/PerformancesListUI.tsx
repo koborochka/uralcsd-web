@@ -3,7 +3,7 @@ import './performances-list.scss';
 import { PerformanceListUI } from './type';
 import { PerformanceCard } from '@components/PerformancesPage/PerformanceCard';
 
-export const PerformancesListUI: React.FC<PerformanceListUI> = ({ performances, lastElementRef, hasMore }) => {
+export const PerformancesListUI: React.FC<PerformanceListUI> = React.memo(({ performances, lastElementRef, hasMore }) => {
     return (
         <>
             <ul className="performances-list">
@@ -20,4 +20,4 @@ export const PerformancesListUI: React.FC<PerformanceListUI> = ({ performances, 
             {hasMore && <div className="loading">Загрузка...</div>}
         </>
     );
-};
+});

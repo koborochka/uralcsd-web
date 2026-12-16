@@ -18,42 +18,44 @@ import { ProjectsPage } from '@pages/ProjectsPage';
 import { ProjectPage } from '@pages/ProjectsPage/ProjectPage';
 import { ContactsPage } from '@pages/ContactsPage';
 import { NotFoundPage } from '@pages/NotFoundPage';
-//import { useScrollRestoration } from 'hooks/useScrollRestoration';
+import { YandexMetrika } from '@components/Shared/YandexMetrika/YandexMetrika';
+import { MetrikaPageTracker } from '@components/Shared/YandexMetrika/MetrikaPageTracker';
 
 const AppContent = () => {
     useInitialData();
 
-    // плохо работает: возвращает на предыдущую позицию только если скролл был небольшой (~2500px) 
-    //useScrollRestoration();
-    
     const isPrerender = navigator.userAgent.includes('ReactSnap');
 
     return (
-        <div className="site-container">
-            {!isPrerender && <Header />}
-            <main className="main">
-                <Routes>
-                    <Route path={ROUTES.HOME} element={<HomePage />} />
-                    <Route path={ROUTES.AFISHA} element={<AfishaPage />} />
-                    <Route path={ROUTES.PERFORMANCES} element={<PerformancesPage />} />
-                    <Route path={`${ROUTES.PERFORMANCES}/:slug`} element={<PerformancePage />} />
-                    <Route path={ROUTES.ABOUT} element={<AboutPage />} />
-                    <Route path={ROUTES.TEAM} element={<TeamPage />} />
-                    <Route path={`${ROUTES.TEAM}/:slug`} element={<TeamCardFull />} />
-                    <Route path={ROUTES.PROJECTS} element={<ProjectsPage />} />
-                    <Route path={`${ROUTES.PROJECTS}/:slug`} element={<ProjectPage />} />
-                    <Route path={ROUTES.CONTACTS} element={<ContactsPage />} />
-                    <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-            </main>
-            {!isPrerender && <Footer />}
-        </div>
+        <>
+            <div className="site-container">
+                {!isPrerender && <Header />}
+                <main className="main">
+                    <Routes>
+                        <Route path={ROUTES.HOME} element={<HomePage />} />
+                        <Route path={ROUTES.AFISHA} element={<AfishaPage />} />
+                        <Route path={ROUTES.PERFORMANCES} element={<PerformancesPage />} />
+                        <Route path={`${ROUTES.PERFORMANCES}/:slug`} element={<PerformancePage />} />
+                        <Route path={ROUTES.ABOUT} element={<AboutPage />} />
+                        <Route path={ROUTES.TEAM} element={<TeamPage />} />
+                        <Route path={`${ROUTES.TEAM}/:slug`} element={<TeamCardFull />} />
+                        <Route path={ROUTES.PROJECTS} element={<ProjectsPage />} />
+                        <Route path={`${ROUTES.PROJECTS}/:slug`} element={<ProjectPage />} />
+                        <Route path={ROUTES.CONTACTS} element={<ContactsPage />} />
+                        <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                </main>
+                {!isPrerender && <Footer />}
+            </div>
+        </>
     );
 };
 
 const App: React.FC = () => {
     return (
         <Router>
+            <YandexMetrika />
+            <MetrikaPageTracker />
             <AppContent />
         </Router>
     );

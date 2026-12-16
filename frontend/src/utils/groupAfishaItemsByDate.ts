@@ -1,13 +1,14 @@
 import { IAfishaItemsWithPerformance } from 'types/afishaItemsWithPerformance';
+import { getTheaterDateKey, getTimestamp } from './theaterTime';
 
 export const groupAfishaItemsByDate = (items: IAfishaItemsWithPerformance[]) => {
-    const grouped = items.reduce(
+    const sortedItems = [...items].sort((a, b) => getTimestamp(a.date) - getTimestamp(b.date));
+
+    return sortedItems.reduce(
         (acc, item) => {
-            // Извлекаем дату без времени (формат 'YYYY-MM-DD')
-            const offsetMs = 5 * 60 * 60 * 1000; // GMT+5
-            const localDate = new Date(new Date(item.date).getTime() + offsetMs);
-            const dateKey = localDate.toISOString().split('T')[0];
-                        
+            // Группируем по календарной дате в часовом поясе театра
+            const dateKey = getTheaterDateKey(item.date);
+
             if (!acc[dateKey]) {
                 acc[dateKey] = [];
             }
@@ -16,15 +17,4 @@ export const groupAfishaItemsByDate = (items: IAfishaItemsWithPerformance[]) => 
         },
         {} as { [key: string]: IAfishaItemsWithPerformance[] },
     );
-
-    
-    for (const dateKey in grouped) {
-        grouped[dateKey].sort((a, b) => {
-            const timeA = new Date(a.date).toISOString().split('T')[1];
-            const timeB = new Date(b.date).toISOString().split('T')[1];
-            return timeA.localeCompare(timeB);
-        });
-    }
-
-    return grouped;
 };

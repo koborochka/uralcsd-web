@@ -39,3 +39,6 @@ export const isTeamDetailRoute = (pathname: string) => pathname.startsWith(`${RO
 export const isProjectsListRoute = (pathname: string) => pathname === ROUTES.PROJECTS;
 export const isProjectDetailRoute = (pathname: string) => pathname.startsWith(`${ROUTES.PROJECTS}/`);
 export const isAboutRoute = (pathname: string) => pathname === ROUTES.ABOUT;
+
+//export const METRIKA_ID = process.env.VITE_METRIKA_ID;
+export const METRIKA_ID = 110037401;
